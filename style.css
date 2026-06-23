@@ -1,0 +1,907 @@
+/* Custom Design System & Variables */
+:root {
+    --bg-dark: #080810;
+    --card-bg: rgba(18, 18, 32, 0.75);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --neon-pink: #ff007f;
+    --neon-purple: #7928ca;
+    --neon-blue: #0070f3;
+    --neon-green: #38ef7d;
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --font-heading: 'Fredoka', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Core Document Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ambient Radial Glow Particles */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--neon-purple), transparent 70%);
+    top: -100px;
+    left: -100px;
+}
+
+.bg-glow-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--neon-blue), transparent 70%);
+    bottom: -150px;
+    right: -150px;
+}
+
+/* Main Screen Canvas Confetti */
+#confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* Main Interactive Area Container */
+.main-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Orbiting Planetary Container */
+.orbit-container {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Rotating SVG Circle Text Path */
+.orbit-svg-path {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    animation: rotate-clockwise 45s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes rotate-clockwise {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Orbiting Photo and Text Wrapper */
+.orbit-item-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 180px;
+    height: 300px;
+    margin-left: -90px;
+    margin-top: -150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto; /* Allow cursor hover over the photo */
+    animation: orbit-animation 20s linear infinite;
+}
+
+/* Photo Wrapper & Inner Image */
+.orbit-photo-border {
+    width: 110px;
+    aspect-ratio: 508 / 1198;
+    border-radius: 16px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+    box-shadow: 0 0 20px rgba(121, 40, 202, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.orbit-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 13px;
+    object-fit: cover;
+    border: 2px solid #111;
+}
+
+/* Custom Text Badge Orbiting with Photo */
+.orbit-badge {
+    margin-top: 10px;
+    background: rgba(10, 10, 20, 0.85);
+    border: 1px solid var(--neon-pink);
+    border-radius: 20px;
+    padding: 6px 12px;
+    color: var(--text-primary);
+    font-size: 0.7rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(255, 0, 127, 0.3);
+    text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+    transition: transform 0.3s ease;
+}
+
+/* Orbit Hover Effects */
+.orbit-item:hover .orbit-photo-border {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.8);
+}
+
+.orbit-item:hover .orbit-badge {
+    transform: scale(1.05);
+    background: var(--neon-pink);
+    color: #000;
+    text-shadow: none;
+}
+
+/* Clockwise Orbit Animation - Keeps elements upright */
+@keyframes orbit-animation {
+    from {
+        transform: rotate(0deg) translateY(-260px) rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg) translateY(-260px) rotate(-360deg);
+    }
+}
+
+/* Central Virtual Phone Container */
+.phone-container {
+    width: 320px;
+    height: 520px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    border-radius: 36px;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    pointer-events: auto; /* Ensure phone card processes pointer events */
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(121, 40, 202, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.phone-container:hover {
+    border-color: rgba(121, 40, 202, 0.4);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7),
+                0 0 50px rgba(121, 40, 202, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+/* Gift Overlay Wrapper */
+.gift-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #1b0a3a, #080810);
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto; /* Guarantee touch/click processing */
+    transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1), opacity 0.8s ease;
+}
+
+.gift-overlay.opened {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* CSS Gift Box Design */
+.gift-box-container {
+    width: 130px;
+    height: 130px;
+    margin-bottom: 25px;
+    animation: float-gift 3s ease-in-out infinite;
+}
+
+.gift-box {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--neon-pink), #cc0066);
+    position: relative;
+    border-radius: 12px;
+    margin: 15px auto;
+    box-shadow: 0 10px 25px rgba(255, 0, 127, 0.4);
+}
+
+.gift-lid {
+    width: 110px;
+    height: 25px;
+    background: linear-gradient(135deg, #ff3399, var(--neon-pink));
+    position: absolute;
+    top: -15px;
+    left: -5px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+.gift-ribbon {
+    width: 16px;
+    height: 100%;
+    background: linear-gradient(to bottom, #ffe600, #ffcc00);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+.gift-box::after {
+    content: '';
+    width: 100%;
+    height: 16px;
+    background: linear-gradient(to right, #ffe600, #ffcc00);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    z-index: 1;
+}
+
+/* Gift Bow Ribbon Loops */
+.gift-bow {
+    width: 36px;
+    height: 24px;
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.gift-bow::before, .gift-bow::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border: 6px solid #ffe600;
+    border-radius: 50% 50% 0 50%;
+    position: absolute;
+    transform: rotate(-45deg);
+}
+
+.gift-bow::after {
+    border-radius: 50% 50% 50% 0;
+    left: 12px;
+    transform: rotate(45deg);
+}
+
+@keyframes float-gift {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+.gift-tap-text {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+    letter-spacing: 0.5px;
+    animation: text-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+    0%, 100% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Phone Screen Setup */
+.phone-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.phone-screen.hidden {
+    display: none;
+    opacity: 0;
+}
+
+/* Status Bar */
+.phone-status {
+    height: 35px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    border-bottom: 1.5px solid var(--border-color);
+    background: rgba(10, 10, 20, 0.3);
+}
+
+/* Tab Navigation buttons */
+.screen-tabs {
+    display: flex;
+    background: rgba(10, 10, 20, 0.4);
+    border-bottom: 1.5px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 12px 4px;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    border-bottom: 2.5px solid var(--neon-pink);
+    background: rgba(255, 0, 127, 0.08);
+}
+
+/* Screen Content Area */
+.screen-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px;
+    position: relative;
+}
+
+/* Hide scrollbar for screen content */
+.screen-content::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-page {
+    display: none;
+    animation: fade-in-page 0.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.tab-page.active {
+    display: block;
+}
+
+@keyframes fade-in-page {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tab 1: Wish Card Layout */
+.wish-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    align-items: center;
+    text-align: center;
+}
+
+.badge-premium {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.wish-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(121, 40, 202, 0.4);
+}
+
+.wish-message {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.wish-sub {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.wish-footer {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: auto;
+}
+
+/* Tab 2: Dashboard Stats Layout */
+.stats-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
+
+.stats-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.stat-item {
+    margin-bottom: 12px;
+}
+
+.stat-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    margin-bottom: 4px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    width: 0%; /* Dynamic/Inline */
+}
+
+.funny-notice {
+    margin-top: 15px;
+    padding: 8px 12px;
+    background: rgba(255, 196, 0, 0.06);
+    border: 1px dashed rgba(255, 196, 0, 0.3);
+    border-radius: 8px;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: #ffd700;
+}
+
+/* Tab 3: Friendship Contract Layout */
+.contract-card {
+    text-align: center;
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.contract-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+}
+
+.contract-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+}
+
+.contract-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+    position: relative;
+    min-height: 45px;
+}
+
+/* General Button Styles */
+.btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.btn-accept {
+    background: linear-gradient(135deg, var(--neon-green), #11998e);
+    color: #051a0e;
+    box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
+}
+
+.btn-accept:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(56, 239, 125, 0.5);
+}
+
+.btn-decline {
+    background: #ff416c;
+    color: white;
+    position: absolute; /* Set to absolute so it can run away easily inside the container */
+    right: 25px;
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+    z-index: 100;
+    transition: left 0.15s ease-out, top 0.15s ease-out; /* Smooth transition when running away */
+}
+
+/* Accept Signed State */
+.signed-msg {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(56, 239, 125, 0.08);
+    border: 1.5px solid var(--neon-green);
+    animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.signed-msg h4 {
+    color: var(--neon-green);
+    margin-bottom: 5px;
+    font-family: var(--font-heading);
+}
+
+.signed-msg p {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.signed-msg.hidden {
+    display: none;
+}
+
+.contract-actions.hidden {
+    display: none;
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Tab 4: Retro Soundboard Layout */
+.soundboard-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+}
+
+.soundboard-sub {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.sound-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sound-btn {
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    padding: 12px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.sound-btn:hover {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(121, 40, 202, 0.4);
+}
+
+.sound-btn:active {
+    transform: translateY(0);
+}
+
+/* Floating Mute/Unmute Audio Toggle Button */
+.mute-toggle {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    z-index: 110;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.mute-toggle:hover {
+    transform: scale(1.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* RESPONSIVE STYLING (For smaller screens) */
+@media (max-width: 650px) {
+    .orbit-container {
+        width: 100vw;
+        height: 100vw;
+        max-width: 500px;
+        max-height: 500px;
+    }
+
+    .orbit-item {
+        width: 100px;
+        height: 230px;
+        margin-left: -50px;
+        margin-top: -115px;
+    }
+
+    .orbit-photo-border {
+        width: 80px;
+        aspect-ratio: 508 / 1198;
+        border-radius: 12px;
+    }
+
+    .orbit-photo {
+        border-radius: 9px;
+    }
+
+    .orbit-badge {
+        font-size: 0.6rem;
+        padding: 4px 8px;
+    }
+
+    @keyframes orbit-animation {
+        from {
+            transform: rotate(0deg) translateY(-186px) rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg) translateY(-186px) rotate(-360deg);
+        }
+    }
+
+    .phone-container {
+        width: 250px;
+        height: 410px;
+        border-radius: 28px;
+    }
+
+    .gift-box-container {
+        width: 90px;
+        height: 90px;
+    }
+
+    .gift-box {
+        width: 70px;
+        height: 70px;
+    }
+
+    .gift-lid {
+        width: 78px;
+        height: 18px;
+        top: -10px;
+        left: -4px;
+    }
+
+    .gift-bow {
+        width: 26px;
+        height: 18px;
+        top: -24px;
+    }
+
+    .gift-bow::before, .gift-bow::after {
+        width: 18px;
+        height: 18px;
+        border-width: 4px;
+    }
+
+    .gift-bow::after {
+        left: 8px;
+    }
+
+    .gift-tap-text {
+        font-size: 0.95rem;
+    }
+
+    .phone-status {
+        height: 28px;
+        padding: 0 15px;
+        font-size: 0.65rem;
+    }
+
+    .tab-btn {
+        padding: 8px 2px;
+        font-size: 0.62rem;
+    }
+
+    .screen-content {
+        padding: 12px;
+    }
+
+    .wish-card h2 {
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+    }
+
+    .wish-message {
+        font-size: 0.72rem;
+        margin-bottom: 8px;
+        line-height: 1.4;
+    }
+
+    .wish-sub {
+        font-size: 0.68rem;
+        margin-bottom: 12px;
+    }
+
+    .stats-card h3 {
+        font-size: 0.95rem;
+    }
+
+    .stats-sub {
+        font-size: 0.62rem;
+        margin-bottom: 8px;
+    }
+
+    .stat-item {
+        margin-bottom: 8px;
+    }
+
+    .stat-info {
+        font-size: 0.68rem;
+    }
+
+    .progress-bar {
+        height: 6px;
+    }
+
+    .funny-notice {
+        font-size: 0.62rem;
+        padding: 6px 10px;
+        margin-top: 8px;
+    }
+
+    .contract-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+    }
+
+    .contract-text {
+        font-size: 0.68rem;
+        padding: 8px;
+        margin-bottom: 10px;
+        line-height: 1.4;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 0.72rem;
+    }
+
+    .btn-decline {
+        right: 10px;
+    }
+
+    .sound-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .sound-btn {
+        padding: 6px 4px;
+        font-size: 0.68rem;
+        border-radius: 8px;
+    }
+
+    .mute-toggle {
+        top: 15px;
+        right: 15px;
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+}

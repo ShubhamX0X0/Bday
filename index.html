@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂🎉</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Confetti Full Screen Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Glowing Background Lights -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Audio Mute Toggle -->
+    <button id="mute-toggle" class="mute-toggle" onclick="toggleMute()" title="Toggle Sound">
+        <span id="mute-icon">🔊</span>
+    </button>
+
+    <div class="main-container">
+
+        <!-- Rotating Orbiting System -->
+        <div class="orbit-container">
+
+            <!-- Orbit Path SVG Border (Dynamic Rotating Text) -->
+            <svg class="orbit-svg-path" viewBox="0 0 700 700">
+                <path id="orbitPath" d="M 350,350 m -260,0 a 260,260 0 1,1 520,0 a 260,260 0 1,1 -520,0" fill="none" />
+                <text fill="rgba(255, 255, 255, 0.12)" font-family="'Fredoka', sans-serif" font-size="14"
+                    font-weight="600" letter-spacing="3">
+                    <textPath href="#orbitPath" startOffset="0%">
+                        ✦ HAPPY BIRTHDAY TO YOU ✦ THE LEGEND IS AGING ✦ TIME TO CELEBRATE ✦ MORE CAKE PLEASE ✦
+                    </textPath>
+                </text>
+            </svg>
+
+            <!-- Orbiting Photo + Text Badge -->
+            <div class="orbit-item-wrapper">
+                <div class="orbit-item">
+                    <div class="orbit-photo-border">
+                        <img src="friend.jpeg" class="orbit-photo" alt="Birthday Star">
+                    </div>
+                    <div class="orbit-badge">THE BIRTHDAY LEGEND 👑</div>
+                </div>
+            </div>
+
+            <!-- Central Virtual Phone Card -->
+            <div class="phone-container">
+                <!-- Gift Box Overlay (Shown initially) -->
+                <div id="gift-overlay" class="gift-overlay">
+                    <div class="gift-box-container">
+                        <div class="gift-box">
+                            <div class="gift-lid"></div>
+                            <div class="gift-ribbon"></div>
+                            <div class="gift-bow"></div>
+                            <div class="gift-body"></div>
+                        </div>
+                    </div>
+                    <h2 class="gift-tap-text">Tap to Open Gift 🎁</h2>
+                </div>
+
+                <!-- Phone Screen Content (Hidden initially until opened) -->
+                <div id="phone-screen" class="phone-screen hidden">
+                    <!-- Status Bar -->
+                    <div class="phone-status">
+                        <span class="time">12:00</span>
+                        <div class="icons">📶 🔋 100%</div>
+                    </div>
+
+                    <!-- Tabs Navigation -->
+                    <div class="screen-tabs">
+                        <button id="btn-wish" class="tab-btn active" onclick="switchTab('wish')">✉️ Wish</button>
+                        <button id="btn-stats" class="tab-btn" onclick="switchTab('stats')">📊 Stats</button>
+                        <button id="btn-contract" class="tab-btn" onclick="switchTab('contract')">📜 Deal</button>
+                        <button id="btn-sounds" class="tab-btn" onclick="switchTab('sounds')">🔊 Board</button>
+                    </div>
+
+                    <!-- Screen Content Pages -->
+                    <div class="screen-content">
+                        <!-- Tab 1: Wishes -->
+                        <div id="tab-wish" class="tab-page active">
+                            <div class="wish-card">
+                                <span class="badge-premium">PREMIUM WISH V3.1</span>
+                                <h2>🎉 Happy Birthday Navnuuu! 🎉</h2>
+                                <p class="wish-message">
+                                    Congrats! You have officially survived another 365 days of bad jokes, heavy caffeine
+                                    reliance, and questionable life decisions.
+                                </p>
+                                <p class="wish-sub">
+                                    May your day be filled with lots of love, laughter, and an abnormally massive plate
+                                    of Biryani! 🎂
+                                </p>
+                                <div class="wish-footer">
+                                    Made with ❤️ (and Hatred)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Aging Dashboard -->
+                        <div id="tab-stats" class="tab-page">
+                            <div class="stats-card">
+                                <h3>📊 Biological Dashboard</h3>
+                                <p class="stats-sub">Live metrics of your aging process</p>
+
+                                <div class="stat-item">
+                                    <div class="stat-info">
+                                        <span>Back Pain Severity</span>
+                                        <span class="stat-val">97%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 97%; background: linear-gradient(90deg, #ff416c, #ff4b2b);">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-item">
+                                    <div class="stat-info">
+                                        <span>Urge to Sleep at anywhere and anytime</span>
+                                        <span class="stat-val">95%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 95%; background: linear-gradient(90deg, #11998e, #38ef7d);">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-item">
+                                    <div class="stat-info">
+                                        <span>Desire to be in Washroom</span>
+                                        <span class="stat-val">100%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 100%; background: linear-gradient(90deg, #f9d423, #ff4e50);">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="stat-item">
+                                    <div class="stat-info">
+                                        <span>Forgetfulness ("Why did I do this?")</span>
+                                        <span class="stat-val">99%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 99%; background: linear-gradient(90deg, #00c6ff, #0072ff);">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="funny-notice">
+                                    ⚠️ System Warning: Aging process is automatic and cannot be paused or downgraded.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 3: Friendship Contract -->
+                        <div id="tab-contract" class="tab-page">
+                            <div class="contract-card">
+                                <h3>📜 Friendship Agreement</h3>
+                                <p class="contract-text">
+                                    By staying on this page, you agree to extend our friendship for another 365 days.
+                                    This extension includes:
+                                    <br>• Always be Neckless.
+                                    <br>• Marry SOON.
+                                    <br>• Improving your singing qualities.
+                                </p>
+
+                                <div id="contract-signed-msg" class="signed-msg hidden">
+                                    <h4>✅ Contract Successfully Signed!</h4>
+                                    <p>Friendship renewed for another cycle. No refunds allowed.</p>
+                                </div>
+
+                                <div class="contract-actions" id="contract-buttons">
+                                    <button id="btn-accept" class="btn btn-accept" onclick="signContract()">Accept
+                                        🍰</button>
+                                    <button id="btn-decline" class="btn btn-decline">Decline 😢</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab 4: Funny Soundboard -->
+                        <div id="tab-sounds" class="tab-page">
+                            <div class="soundboard-card">
+                                <h3>🔊 Retro Soundboard</h3>
+                                <p class="soundboard-sub">Tap to annoy the birthday star</p>
+
+                                <div class="sound-grid">
+                                    <button class="sound-btn" onclick="playSynthSound('horn')">📯 Party Horn</button>
+                                    <button class="sound-btn" onclick="playSynthSound('chime')">✨ Sweet Wish</button>
+                                    <button class="sound-btn" onclick="playSynthSound('pop')">💥 Confetti Pop</button>
+                                    <button class="sound-btn" onclick="playSynthSound('space')">🛸 Space Laser</button>
+                                    <button class="sound-btn" onclick="playSynthSound('alarm')">🚨 Age Alarm</button>
+                                    <button class="sound-btn" onclick="playSynthSound('fanfare')">🎺 Fanfare</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
